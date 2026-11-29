@@ -7,11 +7,13 @@ import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import { useCreateCabin } from "./useCreateCabin";
 import { useEditCabin } from "./useEditCabin";
-import { useModal } from "../../ui/ModalContext";
 
-function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
-  const modalContext = useModal();
+type CreateCabinFormProps = {
+  cabinToEdit?: Cabin;
+  onCloseModal?: () => void;
+};
 
+function CreateCabinForm({ cabinToEdit, onCloseModal }: CreateCabinFormProps) {
   const { id: editId, ...editValues } = cabinToEdit ?? {};
   const isEditSession = Boolean(editId);
 
@@ -45,7 +47,7 @@ function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
         {
           onSuccess: () => {
             reset(data);
-            modalContext?.handleClose();
+            onCloseModal?.();
           },
         },
       );
@@ -145,7 +147,7 @@ function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
         <Button
           variant="secondary"
           type="reset"
-          onClick={() => modalContext?.handleClose()}
+          onClick={() => onCloseModal?.()}
         >
           Cancel
         </Button>
