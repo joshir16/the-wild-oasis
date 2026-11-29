@@ -1,12 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getCabins } from "../services/apiCabins";
 import CabinTable from "../features/cabins/CabinTable";
-import { Button } from "grid-ui";
-import CreateCabinForm from "../features/cabins/CreateCabinForm";
+import AddCabin from "../features/cabins/AddCabin";
 
 function Cabins() {
-  const [showForm, setShowForm] = useState(false);
-
   useEffect(function () {
     getCabins().then((data) => console.log(data));
   }, []);
@@ -17,12 +14,10 @@ function Cabins() {
         <h1 className="text-3xl font-semibold leading-snug">All cabins</h1>
         <p>Filter / Sort</p>
       </div>
-      <CabinTable />
-      <Button onClick={() => setShowForm((prev) => !prev)} className="mr-auto">
-        Add new Cabin
-      </Button>
-
-      {showForm && <CreateCabinForm />}
+      <div className="flex flex-col gap-4">
+        <CabinTable />
+        <AddCabin />
+      </div>
     </>
   );
 }

@@ -26,7 +26,7 @@ export async function createEditCabin(newCabin: NewCabin, id?: number) {
 
   const imagePath =
     newCabin.image instanceof File
-      ? `${supabaseUrl}/storage/v1/object/public/cabin-images/${imageName}`
+      ? `${supabaseUrl}/storage/v1/object/public/cabin/${imageName}`
       : newCabin.image;
 
   const baseQuery = supabase.from("cabins");
@@ -46,7 +46,7 @@ export async function createEditCabin(newCabin: NewCabin, id?: number) {
   if (!(newCabin.image instanceof File)) return data;
 
   const { error: storageError } = await supabase.storage
-    .from("cabin-images")
+    .from("cabin")
     .upload(imageName, newCabin.image);
 
   if (storageError && !id) {

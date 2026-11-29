@@ -7,8 +7,11 @@ import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import { useCreateCabin } from "./useCreateCabin";
 import { useEditCabin } from "./useEditCabin";
+import { useModal } from "../../ui/ModalContext";
 
 function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
+  const modalContext = useModal();
+
   const { id: editId, ...editValues } = cabinToEdit ?? {};
   const isEditSession = Boolean(editId);
 
@@ -40,7 +43,10 @@ function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
       createCabin(
         { ...data, image },
         {
-          onSuccess: () => reset(data),
+          onSuccess: () => {
+            reset(data);
+            modalContext?.handleClose();
+          },
         },
       );
     }
@@ -116,6 +122,7 @@ function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
         <Textarea
           id="description"
           defaultValue=""
+          disabled={isWorking}
           {...register("description", {
             required: "This field is required",
           })}
@@ -135,7 +142,11 @@ function CreateCabinForm({ cabinToEdit }: { cabinToEdit?: Cabin }) {
 
       <FormRow>
         {/* type is an HTML attribute! */}
-        <Button variant="secondary" type="reset">
+        <Button
+          variant="secondary"
+          type="reset"
+          onClick={() => modalContext?.handleClose()}
+        >
           Cancel
         </Button>
         <Button disabled={isWorking}>
