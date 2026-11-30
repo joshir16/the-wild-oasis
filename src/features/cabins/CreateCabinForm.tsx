@@ -38,7 +38,10 @@ function CreateCabinForm({ cabinToEdit, onCloseModal }: CreateCabinFormProps) {
       editCabin(
         { newCabinData: { ...data, image }, id: editId },
         {
-          onSuccess: () => reset(data),
+          onSuccess: () => {
+            reset(data);
+            onCloseModal?.();
+          },
         },
       );
     } else {
