@@ -2,10 +2,9 @@ import type { Cabin } from "../../types/types";
 
 import { formatCurrency } from "../../utils/helpers";
 
-import Table from "../../ui/Table";
 import CreateCabinForm from "./CreateCabinForm";
 
-import { Button, Modal } from "grid-ui";
+import { Button, Modal, Table } from "grid-ui";
 
 import { HiPencil, HiSquare2Stack, HiTrash, HiXMark } from "react-icons/hi2";
 import useDeleteCabin from "./useDeleteCabin";
@@ -45,15 +44,19 @@ function CabinRow({ cabin }: CabinRowProps) {
   return (
     <>
       <Table.Row>
-        <Table.Cell>
-          <img className="w-16 object-cover object-center " src={image} />
+        <Table.Cell align="center" className="px-2">
+          <img className="w-full object-cover object-center " src={image} />
         </Table.Cell>
-        <Table.Cell>{name}</Table.Cell>
+
+        <Table.Cell className="font-semibold">{name}</Table.Cell>
         <Table.Cell>Fits up to {maxCapacity} guests</Table.Cell>
-        <Table.Cell>{formatCurrency(regularPrice)}</Table.Cell>
+        <Table.Cell className="font-semibold">
+          {formatCurrency(regularPrice)}
+        </Table.Cell>
         <Table.Cell>
           {discount ? formatCurrency(discount) : <span>&mdash;</span>}
         </Table.Cell>
+
         <Table.Cell>
           <div className="flex gap-2">
             <Button

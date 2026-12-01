@@ -1,7 +1,6 @@
-import Table from "../../ui/Table";
-import CabinRow from "./CabinRow";
-import { Spinner } from "grid-ui";
+import { Spinner, Table } from "grid-ui";
 import { useCabins } from "./useCabins";
+import CabinRow from "./CabinRow";
 
 export default function CabinTable() {
   const { isPending, cabins } = useCabins();
@@ -13,19 +12,35 @@ export default function CabinTable() {
 
   return (
     <>
-      <Table>
-        <Table.Header>
-          <Table.Row>
-            <Table.Head></Table.Head>
-            <Table.Head>Cabin</Table.Head>
-            <Table.Head>Capacity</Table.Head>
-            <Table.Head>Price</Table.Head>
-            <Table.Head>Discount</Table.Head>
-            <Table.Head></Table.Head>
+      <Table className={`w-full border-collapse text-sm`} hoverable={true}>
+        <Table.Header
+          className={`border-b border-(--color-grey-100) bg-(--color-grey-50) text-xs font-semibold uppercase tracking-wide text-(--color-grey-600) `}
+        >
+          <Table.Row className="hover:bg-(--color-grey-50)/50 ">
+            <Table.Head
+              className="w-22 px-6 py-4 text-left"
+              align="center"
+            ></Table.Head>
+            <Table.Head className="w-[20%] px-6 py-4 text-left" align="center">
+              Cabin
+            </Table.Head>
+            <Table.Head className="w-[30%] px-6 py-4 text-left" align="center">
+              Capacity
+            </Table.Head>
+            <Table.Head className="w-[15%] px-6 py-4 text-left" align="center">
+              Price
+            </Table.Head>
+            <Table.Head className="w-[15%] px-6 py-4 text-left" align="center">
+              Discount
+            </Table.Head>
+            <Table.Head
+              className="w-min px-6 py-4 text-left"
+              align="center"
+            ></Table.Head>
           </Table.Row>
         </Table.Header>
 
-        <Table.Body>
+        <Table.Body className={"divide-y divide-(--color-grey-100)"}>
           {cabins.map((cabin) => (
             <CabinRow key={cabin.id} cabin={cabin} />
           ))}
