@@ -1,22 +1,28 @@
+import { useState } from "react";
+import { Button, DropdownMenu, Modal, Table } from "grid-ui";
+import {
+  HiEllipsisVertical,
+  HiPencil,
+  HiSquare2Stack,
+  HiTrash,
+  HiXMark,
+} from "react-icons/hi2";
+
 import type { Cabin } from "../../types/types";
-
 import { formatCurrency } from "../../utils/helpers";
-
+import ConfirmDelete from "../../ui/ConfirmDelete";
 import CreateCabinForm from "./CreateCabinForm";
-
-import { Button, Modal, Table } from "grid-ui";
-
-import { HiPencil, HiSquare2Stack, HiTrash, HiXMark } from "react-icons/hi2";
 import useDeleteCabin from "./useDeleteCabin";
 import { useCreateCabin } from "./useCreateCabin";
-import ConfirmDelete from "../../ui/ConfirmDelete";
 
 interface CabinRowProps {
   cabin: Cabin;
 }
 
+type ActiveModal = "edit" | "delete" | null;
+
 function CabinRow({ cabin }: CabinRowProps) {
-  // const [showForm, setShowForm] = useState(false);
+  const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const { isDeleting, deleteCabin } = useDeleteCabin();
   const { isCreating, createCabin } = useCreateCabin();
 
@@ -41,118 +47,124 @@ function CabinRow({ cabin }: CabinRowProps) {
     });
   }
 
+  const closeModal = () => setActiveModal(null);
+
   return (
-    <>
-      <Table.Row>
-        <Table.Cell align="center" className="px-2">
-          <img className="w-full object-cover object-center " src={image} />
-        </Table.Cell>
+    <Table.Row>
+      <Table.Cell align="center" className="px-2">
+        <img
+          className="w-full object-cover object-center"
+          src={image}
+          alt={name}
+        />
+      </Table.Cell>
 
-        <Table.Cell className="font-semibold">{name}</Table.Cell>
-        <Table.Cell>Fits up to {maxCapacity} guests</Table.Cell>
-        <Table.Cell className="font-semibold">
-          {formatCurrency(regularPrice)}
-        </Table.Cell>
-        <Table.Cell>
-          {discount ? formatCurrency(discount) : <span>&mdash;</span>}
-        </Table.Cell>
+      <Table.Cell className="font-semibold">{name}</Table.Cell>
+      <Table.Cell>Fits up to {maxCapacity} guests</Table.Cell>
+      <Table.Cell className="font-semibold">
+        {formatCurrency(regularPrice)}
+      </Table.Cell>
+      <Table.Cell>
+        {discount ? formatCurrency(discount) : <span>&mdash;</span>}
+      </Table.Cell>
 
-        <Table.Cell className="self-end">
-          <div className="flex gap-2">
+      <Table.Cell className="self-end">
+        {/* 1. Row Action Menu */}
+        <DropdownMenu>
+          <DropdownMenu.Trigger asChild>
             <Button
-              variant={"secondary"}
-              size={"icon-sm"}
-              disabled={isCreating}
-              onClick={handleDuplicate}
+              variant="ghost"
+              size="icon-sm"
+              className="p-2"
+              aria-label={`Actions for cabin ${name}`}
             >
-              <HiSquare2Stack />
+              <HiEllipsisVertical />
             </Button>
+          </DropdownMenu.Trigger>
 
-            {/* 1. Edit Modal */}
-            <Modal>
-              <Modal.Trigger asChild>
+          <DropdownMenu.Content size="sm" align="center">
+            <DropdownMenu.Label>Cabin {name}</DropdownMenu.Label>
+
+            <DropdownMenu.Item disabled={isCreating} onClick={handleDuplicate}>
+              <HiSquare2Stack />
+              <span>Duplicate</span>
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Item onClick={() => setActiveModal("edit")}>
+              <HiPencil />
+              <span>Edit</span>
+            </DropdownMenu.Item>
+
+            <DropdownMenu.Separator />
+
+            <DropdownMenu.Item
+              variant="destructive"
+              onClick={() => setActiveModal("delete")}
+            >
+              <HiTrash />
+              <span>Delete</span>
+            </DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu>
+
+        {/* 2. Edit Modal (sibling, controlled by activeModal) */}
+        <Modal
+          open={activeModal === "edit"}
+          onOpenChange={(isOpen) => !isOpen && closeModal()}
+        >
+          <Modal.Content variant="blur" size="xl">
+            <Modal.Header>
+              <Modal.Title>Edit Cabin</Modal.Title>
+              <Modal.Close asChild>
                 <Button
                   variant="secondary"
                   size="icon-sm"
-                  aria-label="Edit cabin"
+                  aria-label="Close modal"
                 >
-                  <HiPencil />
+                  <HiXMark />
                 </Button>
-              </Modal.Trigger>
+              </Modal.Close>
+            </Modal.Header>
 
-              <Modal.Content variant="blur" size="xl">
-                <Modal.Header>
-                  <Modal.Title>Edit Cabin</Modal.Title>
-                  <Modal.Close asChild>
-                    <Button
-                      variant="secondary"
-                      size="icon-sm"
-                      aria-label="Close modal"
-                    >
-                      <HiXMark />
-                    </Button>
-                  </Modal.Close>
-                </Modal.Header>
+            <Modal.Body>
+              <CreateCabinForm cabinToEdit={cabin} onCloseModal={closeModal} />
+            </Modal.Body>
+          </Modal.Content>
+        </Modal>
 
-                <Modal.Body>
-                  <Modal.Consumer>
-                    {({ close }) => (
-                      <CreateCabinForm
-                        cabinToEdit={cabin}
-                        onCloseModal={close}
-                      />
-                    )}
-                  </Modal.Consumer>
-                </Modal.Body>
-              </Modal.Content>
-            </Modal>
-
-            {/* 2. Delete Modal */}
-            <Modal>
-              <Modal.Trigger asChild>
+        {/* 3. Delete Modal (sibling, controlled by activeModal) */}
+        <Modal
+          open={activeModal === "delete"}
+          onOpenChange={(isOpen) => !isOpen && closeModal()}
+        >
+          <Modal.Content variant="blur" size="lg">
+            <Modal.Header>
+              <Modal.Title>Delete Cabin {name}?</Modal.Title>
+              <Modal.Close asChild>
                 <Button
-                  variant="danger"
+                  variant="secondary"
                   size="icon-sm"
-                  aria-label="Delete cabin"
+                  aria-label="Close modal"
                 >
-                  <HiTrash />
+                  <HiXMark />
                 </Button>
-              </Modal.Trigger>
+              </Modal.Close>
+            </Modal.Header>
 
-              <Modal.Content variant="blur" size="lg">
-                <Modal.Header>
-                  <Modal.Title>Delete Cabin {cabin.name}?</Modal.Title>
-                  <Modal.Close asChild>
-                    <Button
-                      variant="secondary"
-                      size="icon-sm"
-                      aria-label="Close modal"
-                    >
-                      <HiXMark />
-                    </Button>
-                  </Modal.Close>
-                </Modal.Header>
-
-                <Modal.Body>
-                  <Modal.Consumer>
-                    {({ close }) => (
-                      <ConfirmDelete
-                        resourceName={name}
-                        onConfirm={() =>
-                          deleteCabin(cabinId, { onSuccess: close })
-                        }
-                        disabled={isDeleting}
-                        onCloseModal={close}
-                      />
-                    )}
-                  </Modal.Consumer>
-                </Modal.Body>
-              </Modal.Content>
-            </Modal>
-          </div>
-        </Table.Cell>
-      </Table.Row>
-    </>
+            <Modal.Body>
+              <ConfirmDelete
+                resourceName={name}
+                onConfirm={() =>
+                  deleteCabin(cabinId, { onSuccess: closeModal })
+                }
+                disabled={isDeleting}
+                onCloseModal={closeModal}
+              />
+            </Modal.Body>
+          </Modal.Content>
+        </Modal>
+      </Table.Cell>
+    </Table.Row>
   );
 }
 

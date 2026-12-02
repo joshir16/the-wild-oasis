@@ -18,7 +18,7 @@ export default function CabinTable() {
         >
           <Table.Row className="hover:bg-(--color-grey-50)/50 ">
             <Table.Head
-              className="w-20 px-6 py-4 text-left"
+              className="w-18 px-6 py-4 text-left"
               align="center"
             ></Table.Head>
             <Table.Head className="w-[20%] px-6 py-4 text-left" align="center">
