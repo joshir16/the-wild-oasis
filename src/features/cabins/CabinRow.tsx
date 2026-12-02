@@ -57,7 +57,7 @@ function CabinRow({ cabin }: CabinRowProps) {
           {discount ? formatCurrency(discount) : <span>&mdash;</span>}
         </Table.Cell>
 
-        <Table.Cell>
+        <Table.Cell className="self-end">
           <div className="flex gap-2">
             <Button
               variant={"secondary"}
