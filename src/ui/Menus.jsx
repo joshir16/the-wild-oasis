@@ -1,62 +1,57 @@
-import styled from "styled-components";
+// import type { ComponentProps } from "react";
 
-const StyledMenu = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-`;
+// type MenuProps = ComponentProps<"div">;
 
-const StyledToggle = styled.button`
-  background: none;
-  border: none;
-  padding: 0.4rem;
-  border-radius: var(--border-radius-sm);
-  transform: translateX(0.8rem);
-  transition: all 0.2s;
+// export function Menu({ className = "", ...props }: MenuProps) {
+//   return (
+//     <div
+//       className={`flex items-center justify-end ${className}`.trim()}
+//       {...props}
+//     />
+//   );
+// }
 
-  &:hover {
-    background-color: var(--color-grey-100);
-  }
+// type ToggleProps = ComponentProps<"button">;
 
-  & svg {
-    width: 2.4rem;
-    height: 2.4rem;
-    color: var(--color-grey-700);
-  }
-`;
+// export function Toggle({ className = "", ...props }: ToggleProps) {
+//   return (
+//     <button
+//       className={`bg-transparent border-0 p-1.5 rounded-(--border-radius-sm) translate-x-3 transition-all duration-200 hover:bg-(--color-grey-100) [&_svg]:w-6 [&_svg]:h-6 [&_svg]:text-(--color-grey-700) ${className}`.trim()}
+//       {...props}
+//     />
+//   );
+// }
 
-const StyledList = styled.ul`
-  position: fixed;
+// export type MenuPosition = {
+//   x: number;
+//   y: number;
+// };
 
-  background-color: var(--color-grey-0);
-  box-shadow: var(--shadow-md);
-  border-radius: var(--border-radius-md);
+// type ListProps = ComponentProps<"ul"> & {
+//   position: MenuPosition;
+// };
 
-  right: ${(props) => props.position.x}px;
-  top: ${(props) => props.position.y}px;
-`;
+// export function List({ position, style, className = "", ...props }: ListProps) {
+//   return (
+//     <ul
+//       style={{
+//         right: `${position.x}px`,
+//         top: `${position.y}px`,
+//         ...style,
+//       }}
+//       className={`fixed bg-(--color-grey-0) shadow-(--shadow-md) rounded-(--border-radius-md) ${className}`.trim()}
+//       {...props}
+//     />
+//   );
+// }
 
-const StyledButton = styled.button`
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 1.2rem 2.4rem;
-  font-size: 1.4rem;
-  transition: all 0.2s;
+// type MenuButtonProps = ComponentProps<"button">;
 
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-
-  &:hover {
-    background-color: var(--color-grey-50);
-  }
-
-  & svg {
-    width: 1.6rem;
-    height: 1.6rem;
-    color: var(--color-grey-400);
-    transition: all 0.3s;
-  }
-`;
+// export function MenuButton({ className = "", ...props }: MenuButtonProps) {
+//   return (
+//     <button
+//       className={`w-full text-left bg-transparent border-0 px-6 py-3 text-[1.4rem] transition-all duration-200 flex items-center gap-4 hover:bg-(--color-grey-50) [&_svg]:w-4 [&_svg]:h-4 [&_svg]:text-(--color-grey-400) [&_svg]:transition-all [&_svg]:duration-300 ${className}`.trim()}
+//       {...props}
+//     />
+//   );
+// }
