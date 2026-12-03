@@ -1,0 +1,35 @@
+import type { ComponentProps } from "react";
+import { useSearchParams } from "react-router";
+import { FilterButton } from "./FilterButton";
+
+type FilterProps = ComponentProps<"div"> & {
+  filterField: string;
+  options: {
+    value: string;
+    label: string;
+  }[];
+};
+
+export function Filter({ filterField, options }: FilterProps) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const curFilter = searchParams.get(filterField) || options[0].value;
+
+  function handleClick(value: string) {
+    searchParams.set(filterField, value);
+    setSearchParams(searchParams);
+  }
+
+  return (
+    <div className="flex gap-1 bg-(--color-grey-0) border border-(--color-grey-100) rounded-(--border-radius-sm) shadow-(--shadow-sm) p-1">
+      {options.map((option) => (
+        <FilterButton
+          key={option.value}
+          active={curFilter === option.value}
+          onClick={() => handleClick(option.value)}
+        >
+          {option.label}
+        </FilterButton>
+      ))}
+    </div>
+  );
+}

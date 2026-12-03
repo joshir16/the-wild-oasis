@@ -1,14 +1,29 @@
 import { Spinner, Table } from "grid-ui";
 import { useCabins } from "./useCabins";
 import CabinRow from "./CabinRow";
+import { useSearchParams } from "react-router";
+import type { Cabin } from "../../types/types";
 
 export default function CabinTable() {
   const { isPending, cabins } = useCabins();
+  const [searchParams] = useSearchParams();
 
   if (isPending)
     return (
       <Spinner className="mx-auto my-12 block" aria-label={"Loading Cabins"} />
     );
+
+  const filterValue = searchParams.get("discount") || "all";
+  console.log(filterValue);
+  let filteredData: Cabin[] = [];
+
+  if (filterValue === "all") filteredData = cabins;
+  if (filterValue === "no-discount") {
+    filteredData = cabins.filter((cabin) => cabin.discount === 0);
+  }
+  if (filterValue === "with-discount") {
+    filteredData = cabins.filter((cabin) => cabin.discount > 0);
+  }
 
   return (
     <>
@@ -41,7 +56,7 @@ export default function CabinTable() {
         </Table.Header>
 
         <Table.Body className={"divide-y divide-(--color-grey-100)"}>
-          {cabins.map((cabin) => (
+          {filteredData.map((cabin) => (
             <CabinRow key={cabin.id} cabin={cabin} />
           ))}
         </Table.Body>

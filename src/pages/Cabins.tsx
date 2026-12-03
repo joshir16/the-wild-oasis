@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { getCabins } from "../services/apiCabins";
 import CabinTable from "../features/cabins/CabinTable";
 import AddCabin from "../features/cabins/AddCabin";
+import CabinTableOperations from "../features/cabins/CabinTableOperations";
 
 function Cabins() {
   useEffect(function () {
@@ -12,7 +13,7 @@ function Cabins() {
     <>
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-semibold leading-snug">All cabins</h1>
-        <p>Filter / Sort</p>
+        <CabinTableOperations />
       </div>
       <div className="flex flex-col gap-4">
         <CabinTable />

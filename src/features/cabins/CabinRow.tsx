@@ -98,7 +98,7 @@ function CabinRow({ cabin }: CabinRowProps) {
             <DropdownMenu.Separator />
 
             <DropdownMenu.Item
-              variant="destructive"
+              variant="danger"
               onClick={() => setActiveModal("delete")}
             >
               <HiTrash />
