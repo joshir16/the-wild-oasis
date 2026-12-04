@@ -68,7 +68,7 @@ function CabinRow({ cabin }: CabinRowProps) {
         {discount ? formatCurrency(discount) : <span>&mdash;</span>}
       </Table.Cell>
 
-      <Table.Cell className="self-end">
+      <Table.Cell align="right">
         {/* 1. Row Action Menu */}
         <DropdownMenu>
           <DropdownMenu.Trigger asChild>
@@ -82,7 +82,7 @@ function CabinRow({ cabin }: CabinRowProps) {
             </Button>
           </DropdownMenu.Trigger>
 
-          <DropdownMenu.Content size="sm" align="center">
+          <DropdownMenu.Content size="sm" align="end">
             <DropdownMenu.Label>Cabin {name}</DropdownMenu.Label>
 
             <DropdownMenu.Item disabled={isCreating} onClick={handleDuplicate}>

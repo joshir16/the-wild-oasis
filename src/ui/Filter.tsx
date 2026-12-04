@@ -1,8 +1,7 @@
-import type { ComponentProps } from "react";
 import { useSearchParams } from "react-router";
 import { FilterButton } from "./FilterButton";
 
-type FilterProps = ComponentProps<"div"> & {
+type FilterProps = {
   filterField: string;
   options: {
     value: string;
@@ -20,11 +19,12 @@ export function Filter({ filterField, options }: FilterProps) {
   }
 
   return (
-    <div className="flex gap-1 bg-(--color-grey-0) border border-(--color-grey-100) rounded-(--border-radius-sm) shadow-(--shadow-sm) p-1">
+    <div className="flex gap-1 bg-(--color-grey-0) border border-(--color-grey-100) rounded-(--border-radius-sm) shadow-(--shadow-sm)">
       {options.map((option) => (
         <FilterButton
           key={option.value}
           active={curFilter === option.value}
+          disabled={curFilter === option.value}
           onClick={() => handleClick(option.value)}
         >
           {option.label}

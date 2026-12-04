@@ -4,6 +4,33 @@ import CabinRow from "./CabinRow";
 import { useSearchParams } from "react-router";
 import type { Cabin } from "../../types/types";
 
+type SortableValue = string | number | boolean | Date | null | undefined;
+
+function sortByField<T extends { [K in keyof T]: SortableValue }>(
+  items: readonly T[],
+  sortBy: string,
+  fallback = "name-asc",
+): T[] {
+  const [rawField, direction] = (sortBy || fallback).split("-");
+  const field = rawField as keyof T;
+  const modifier = direction === "desc" ? -1 : 1;
+
+  return [...items].sort((a, b) => {
+    const valA = a[field];
+    const valB = b[field];
+
+    if (typeof valA === "number" && typeof valB === "number") {
+      return (valA - valB) * modifier;
+    }
+
+    if (valA instanceof Date && valB instanceof Date) {
+      return (valA.getTime() - valB.getTime()) * modifier;
+    }
+
+    return String(valA ?? "").localeCompare(String(valB ?? "")) * modifier;
+  });
+}
+
 export default function CabinTable() {
   const { isPending, cabins } = useCabins();
   const [searchParams] = useSearchParams();
@@ -13,8 +40,8 @@ export default function CabinTable() {
       <Spinner className="mx-auto my-12 block" aria-label={"Loading Cabins"} />
     );
 
+  /* Filter  */
   const filterValue = searchParams.get("discount") || "all";
-  console.log(filterValue);
   let filteredData: Cabin[] = [];
 
   if (filterValue === "all") filteredData = cabins;
@@ -24,6 +51,13 @@ export default function CabinTable() {
   if (filterValue === "with-discount") {
     filteredData = cabins.filter((cabin) => cabin.discount > 0);
   }
+
+  /* Sort  */
+  const sortedData = sortByField(
+    filteredData,
+    searchParams.get("sortBy") ?? "name-asc",
+    "name-asc",
+  );
 
   return (
     <>
@@ -56,7 +90,7 @@ export default function CabinTable() {
         </Table.Header>
 
         <Table.Body className={"divide-y divide-(--color-grey-100)"}>
-          {filteredData.map((cabin) => (
+          {sortedData.map((cabin) => (
             <CabinRow key={cabin.id} cabin={cabin} />
           ))}
         </Table.Body>
