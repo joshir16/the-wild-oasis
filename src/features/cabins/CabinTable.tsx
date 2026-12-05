@@ -3,8 +3,11 @@ import { useCabins } from "./useCabins";
 import CabinRow from "./CabinRow";
 import { useSearchParams } from "react-router";
 import type { Cabin } from "../../types/types";
+import Empty from "../../ui/Empty";
 
 type SortableValue = string | number | boolean | Date | null | undefined;
+
+/******************** */
 
 function sortByField<T extends { [K in keyof T]: SortableValue }>(
   items: readonly T[],
@@ -39,6 +42,8 @@ export default function CabinTable() {
     return (
       <Spinner className="mx-auto my-12 block" aria-label={"Loading Cabins"} />
     );
+
+  if (!cabins.length) return <Empty resourceName="bookings" />;
 
   /* Filter  */
   const filterValue = searchParams.get("discount") || "all";
@@ -84,15 +89,24 @@ export default function CabinTable() {
             </Table.Head>
             <Table.Head
               className="w-min px-6 py-4 text-left"
-              align="center"
+              align="right"
             ></Table.Head>
           </Table.Row>
         </Table.Header>
 
         <Table.Body className={"divide-y divide-(--color-grey-100)"}>
-          {sortedData.map((cabin) => (
-            <CabinRow key={cabin.id} cabin={cabin} />
-          ))}
+          {!sortedData.length ? (
+            <Table.Row>
+              <Table.Cell
+                colSpan={6}
+                className="py-12 text-center text-(--color-grey-500)"
+              >
+                No Data to show at the moment
+              </Table.Cell>
+            </Table.Row>
+          ) : (
+            sortedData.map((cabin) => <CabinRow key={cabin.id} cabin={cabin} />)
+          )}
         </Table.Body>
       </Table>
     </>

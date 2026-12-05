@@ -7,6 +7,7 @@ import {
 } from "react-icons/hi2";
 import Logo from "../ui/Logo";
 import Sidebar from "../ui/Sidebar";
+import Uploader from "../data/Uploader";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Home", icon: HiOutlineHome },
@@ -34,6 +35,8 @@ export default function AppSidebar() {
           ))}
         </Sidebar.SidebarList>
       </Sidebar.SidebarNav>
+
+      <Uploader />
     </Sidebar>
   );
 }
