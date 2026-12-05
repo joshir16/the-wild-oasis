@@ -5,17 +5,44 @@ import { getToday } from "../utils/helpers";
 // ************************************************************************************************
 // ************************************************************************************************
 
-export async function getBookings(): Promise<Booking[]> {
-  const { data: bookings, error } = await supabase
+export type BookingFilter = {
+  field: string;
+  value: string;
+} | null;
+
+export type BookingSort = {
+  field: string;
+  direction: "asc" | "desc";
+} | null;
+
+export async function getBookings(
+  filter: BookingFilter,
+  sortBy: BookingSort,
+): Promise<Booking[]> {
+  let query = supabase
     .from("bookings")
     .select("*, cabins(name), guests(fullName, email)");
+
+  // 1. Filter
+  if (filter) {
+    query = query.eq(filter.field, filter.value);
+  }
+
+  // 2. Sort
+  if (sortBy) {
+    query = query.order(sortBy.field, {
+      ascending: sortBy.direction === "asc",
+    });
+  }
+
+  const { data, error } = await query;
 
   if (error) {
     console.error(error);
     throw new Error("Bookings could not be loaded");
   }
 
-  return (bookings ?? []) as Booking[];
+  return (data ?? []) as Booking[];
 }
 
 // ************************************************************************************************

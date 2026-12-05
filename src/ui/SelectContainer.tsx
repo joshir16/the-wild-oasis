@@ -5,12 +5,19 @@ import { Fragment } from "react";
 
 type SortProps = {
   sortField: string;
-  cabinSortOptions?: SortGroup[];
+  defaultValue?: string;
+  placeHolder?: string;
+  sortOptions?: SortGroup[];
 };
 
-function SelectContainer({ sortField, cabinSortOptions = [] }: SortProps) {
+function SelectContainer({
+  sortField,
+  defaultValue,
+  placeHolder,
+  sortOptions = [],
+}: SortProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const currentSort = searchParams.get("sortBy") ?? "name-asc";
+  const currentSort = searchParams.get(sortField) ?? defaultValue;
 
   function handleChange(value: string) {
     searchParams.set(sortField, value);
@@ -18,14 +25,14 @@ function SelectContainer({ sortField, cabinSortOptions = [] }: SortProps) {
   }
 
   return (
-    <div className="w-50">
+    <div className="w-60">
       <Select defaultValue={currentSort}>
         <Select.Trigger size="sm">
-          <Select.Value placeholder="Sort cabins by..." />
+          <Select.Value placeholder={placeHolder} />
         </Select.Trigger>
 
         <Select.Content>
-          {cabinSortOptions.map((group, index) => (
+          {sortOptions.map((group, index) => (
             <Fragment key={group.id}>
               <Select.Group>
                 <Select.Label>{group.label}</Select.Label>
@@ -43,7 +50,7 @@ function SelectContainer({ sortField, cabinSortOptions = [] }: SortProps) {
                 ))}
               </Select.Group>
 
-              {index < cabinSortOptions.length - 1 && <Select.Separator />}
+              {index < sortOptions.length - 1 && <Select.Separator />}
             </Fragment>
           ))}
         </Select.Content>

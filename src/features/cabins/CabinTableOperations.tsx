@@ -77,7 +77,9 @@ export default function CabinTableOperations() {
 
       <SelectContainer
         sortField={"sortBy"}
-        cabinSortOptions={[...cabinSortOptions]}
+        defaultValue="name-asc"
+        sortOptions={[...cabinSortOptions]}
+        placeHolder="Sort cabins by..."
       />
     </div>
   );
