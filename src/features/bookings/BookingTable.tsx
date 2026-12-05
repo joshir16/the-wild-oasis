@@ -24,6 +24,9 @@ function BookingTable() {
         className={`border-b border-(--color-grey-100) bg-(--color-grey-50) text-xs font-semibold uppercase tracking-wide text-(--color-grey-600) `}
       >
         <Table.Row className="hover:bg-(--color-grey-50)/50 ">
+          <Table.Head className="w-[8%] px-6 py-4 text-left" align="center">
+            Id
+          </Table.Head>
           <Table.Head className="w-[10%] px-6 py-4 text-left" align="center">
             Cabin
           </Table.Head>

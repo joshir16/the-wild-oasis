@@ -29,6 +29,7 @@ export default function BookingRow({ booking }: BookingRowProps) {
 
   return (
     <Table.Row>
+      <Table.Cell className="font-semibold">#{bookingId}</Table.Cell>
       <Table.Cell className="font-semibold">{cabins?.name}</Table.Cell>
 
       <Table.Cell>
