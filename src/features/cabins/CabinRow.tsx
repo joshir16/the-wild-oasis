@@ -5,7 +5,6 @@ import {
   HiPencil,
   HiSquare2Stack,
   HiTrash,
-  HiXMark,
 } from "react-icons/hi2";
 
 import type { Cabin } from "../../types/types";
@@ -121,7 +120,7 @@ function CabinRow({ cabin }: CabinRowProps) {
                   size="icon-sm"
                   aria-label="Close modal"
                 >
-                  <HiXMark />
+                  &times;
                 </Button>
               </Modal.Close>
             </Modal.Header>
@@ -146,7 +145,7 @@ function CabinRow({ cabin }: CabinRowProps) {
                   size="icon-sm"
                   aria-label="Close modal"
                 >
-                  <HiXMark />
+                  &times;
                 </Button>
               </Modal.Close>
             </Modal.Header>

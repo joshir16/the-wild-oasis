@@ -1,15 +1,19 @@
-import { Badge, Button, DropdownMenu, Table } from "grid-ui";
+import { Badge, Button, DropdownMenu, Modal, Table } from "grid-ui";
 import { HiEllipsisVertical, HiTrash } from "react-icons/hi2";
 import { TbFileDescription } from "react-icons/tb";
+import { LuMapPinCheckInside } from "react-icons/lu";
+import ConfirmDelete from "../../ui/ConfirmDelete";
 import type { Booking } from "../../types/types";
 import { formatCurrency, formatDistanceFromNow } from "../../utils/helpers";
 import { format, isToday } from "date-fns";
+import useDeleteBooking from "./useDeleteBooking";
 
 type BookingRowProps = {
   booking: Booking;
 };
 
 export default function BookingRow({ booking }: BookingRowProps) {
+  const { isDeleting, deleteBooking } = useDeleteBooking();
   const {
     id: bookingId,
     startDate,
@@ -20,6 +24,8 @@ export default function BookingRow({ booking }: BookingRowProps) {
     cabins,
     guests,
   } = booking;
+
+  // const { deleteBooking, isDeleting } = useDeleteBooking();
 
   return (
     <Table.Row>
@@ -56,47 +62,82 @@ export default function BookingRow({ booking }: BookingRowProps) {
                 ? "primary"
                 : "warning"
           }
-          size={"sm"}
+          size="sm"
         >
           {status.replace("-", " ").toUpperCase()}
         </Badge>
       </Table.Cell>
 
-      <Table.Cell> {formatCurrency(totalPrice)}</Table.Cell>
+      <Table.Cell>{formatCurrency(totalPrice)}</Table.Cell>
 
       <Table.Cell>
-        <DropdownMenu>
-          <DropdownMenu.Trigger asChild>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="p-2"
-              aria-label={`Actions for booking ${""}`}
-            >
-              <HiEllipsisVertical />
-            </Button>
-          </DropdownMenu.Trigger>
+        <Modal>
+          <DropdownMenu>
+            <DropdownMenu.Trigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="p-2"
+                aria-label={`Actions for booking ${bookingId}`}
+              >
+                <HiEllipsisVertical />
+              </Button>
+            </DropdownMenu.Trigger>
 
-          <DropdownMenu.Content size="sm" align="end">
-            <DropdownMenu.Label>Booking</DropdownMenu.Label>
+            <DropdownMenu.Content size="sm" align="end">
+              <DropdownMenu.Label>Booking #{bookingId}</DropdownMenu.Label>
 
-            <DropdownMenu.Item>
-              <TbFileDescription />
-              <span>See Details</span>
-            </DropdownMenu.Item>
+              <DropdownMenu.Item>
+                <TbFileDescription />
+                <span>See Details</span>
+              </DropdownMenu.Item>
 
-            <DropdownMenu.Item>
-              <span>Check In</span>
-            </DropdownMenu.Item>
+              <DropdownMenu.Item>
+                <LuMapPinCheckInside />
+                <span>Check In</span>
+              </DropdownMenu.Item>
 
-            <DropdownMenu.Separator />
+              <DropdownMenu.Separator />
 
-            <DropdownMenu.Item variant="danger">
-              <HiTrash />
-              <span>Delete</span>
-            </DropdownMenu.Item>
-          </DropdownMenu.Content>
-        </DropdownMenu>
+              <Modal.Trigger asChild>
+                <DropdownMenu.Item variant="danger">
+                  <HiTrash />
+                  <span>Delete</span>
+                </DropdownMenu.Item>
+              </Modal.Trigger>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+
+          <Modal.Content variant="blur" size="lg">
+            <Modal.Header>
+              <Modal.Title>Delete Booking #{bookingId}?</Modal.Title>
+              <Modal.Close asChild>
+                <Button
+                  variant="secondary"
+                  size="icon-sm"
+                  aria-label="Close modal"
+                >
+                  &times;
+                </Button>
+              </Modal.Close>
+            </Modal.Header>
+
+            <Modal.Body>
+              <Modal.Consumer>
+                {({ close }) => (
+                  <ConfirmDelete
+                    resourceName={`booking #${bookingId}`}
+                    disabled={isDeleting}
+                    onCloseModal={close}
+                    onConfirm={() =>
+                      deleteBooking(bookingId, { onSuccess: close })
+                    }
+                  />
+                )}
+              </Modal.Consumer>
+            </Modal.Body>
+          </Modal.Content>
+        </Modal>
       </Table.Cell>
     </Table.Row>
   );
