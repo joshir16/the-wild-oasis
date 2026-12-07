@@ -53,17 +53,17 @@
   --image-grayscale: 0;
   --image-opacity: 100%;
 
-  /* === grid-ui Theme Tokens (Light) === */
-  --grid-primary: var(--color-brand-600);
-  --grid-primary-fg: var(--color-brand-50);
-  --grid-danger: var(--color-red-700);
-  --grid-danger-fg: var(--color-red-100);
+  /* === cassini-ui Theme Tokens (Light) === */
+  --cassini-primary: var(--color-brand-600);
+  --cassini-primary-fg: var(--color-brand-50);
+  --cassini-danger: var(--color-red-700);
+  --cassini-danger-fg: var(--color-red-100);
 
-  --grid-bg: var(--color-grey-50);
-  --grid-fg: var(--color-grey-700);
-  --grid-surface: var(--color-grey-0);
-  --grid-border: var(--color-grey-200);
-  --grid-radius: var(--border-radius-sm);
+  --cassini-bg: var(--color-grey-50);
+  --cassini-fg: var(--color-grey-700);
+  --cassini-surface: var(--color-grey-0);
+  --cassini-border: var(--color-grey-200);
+  --cassini-radius: var(--border-radius-sm);
 }
 
 .dark {
@@ -99,16 +99,16 @@
   --image-grayscale: 10%;
   --image-opacity: 90%;
 
-  /* === grid-ui Theme Tokens (Dark — overrides grid-ui's default .dark) === */
-  --grid-primary: var(--color-brand-600);
-  --grid-primary-fg: var(--color-brand-50);
-  --grid-danger: var(--color-red-700);
-  --grid-danger-fg: var(--color-red-100);
+  /* === cassini-ui Theme Tokens (Dark — overrides cassini-ui's default .dark) === */
+  --cassini-primary: var(--color-brand-600);
+  --cassini-primary-fg: var(--color-brand-50);
+  --cassini-danger: var(--color-red-700);
+  --cassini-danger-fg: var(--color-red-100);
 
-  --grid-bg: var(--color-grey-50);
-  --grid-fg: var(--color-grey-700);
-  --grid-surface: var(--color-grey-0);
-  --grid-border: var(--color-grey-200);
+  --cassini-bg: var(--color-grey-50);
+  --cassini-fg: var(--color-grey-700);
+  --cassini-surface: var(--color-grey-0);
+  --cassini-border: var(--color-grey-200);
 }
 
 @layer base {

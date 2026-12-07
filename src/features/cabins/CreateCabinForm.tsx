@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 
 import type { Cabin, CabinFormValues } from "../../types/types";
 
-import { Button, FileInput, Input, Textarea } from "grid-ui";
+import { Button, FileInput, Input, Textarea } from "@cassini-ui/react";
 import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import { useCreateCabin } from "./useCreateCabin";

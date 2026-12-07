@@ -1,4 +1,4 @@
-import { Badge, Button, DropdownMenu, Modal, Table } from "grid-ui";
+import { Badge, Button, DropdownMenu, Modal, Table } from "@cassini-ui/react";
 import { HiEllipsisVertical, HiTrash } from "react-icons/hi2";
 import { TbFileDescription } from "react-icons/tb";
 import { LuMapPinCheckInside } from "react-icons/lu";

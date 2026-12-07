@@ -1,4 +1,4 @@
-import { Select } from "grid-ui";
+import { Select } from "@cassini-ui/react";
 import { useSearchParams } from "react-router";
 import type { SortGroup } from "../features/cabins/CabinTableOperations";
 import { Fragment } from "react";

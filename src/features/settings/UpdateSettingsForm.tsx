@@ -1,5 +1,5 @@
 import type { FocusEvent } from "react";
-import { Input, Spinner } from "grid-ui";
+import { Input, Spinner } from "@cassini-ui/react";
 import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
 import { useSettings } from "./useSettings";

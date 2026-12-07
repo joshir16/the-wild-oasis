@@ -1,4 +1,4 @@
-import { Pagination, Spinner, Table } from "grid-ui";
+import { Pagination, Spinner, Table } from "@cassini-ui/react";
 import { useBookings } from "./useBookings";
 import BookingRow from "./BookingRow";
 import Empty from "../../ui/Empty";

@@ -1,6 +1,6 @@
 import CreateCabinForm from "./CreateCabinForm";
 import { HiXMark } from "react-icons/hi2";
-import { Button, Modal } from "grid-ui";
+import { Button, Modal } from "@cassini-ui/react";
 
 export default function AddCabin() {
   return (

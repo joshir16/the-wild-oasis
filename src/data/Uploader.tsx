@@ -6,7 +6,7 @@ import { subtractDates } from "../utils/helpers";
 import { bookings } from "./data-bookings";
 import { cabins } from "./data-cabins";
 import { guests } from "./data-guests";
-import { Button } from "grid-ui";
+import { Button } from "@cassini-ui/react";
 
 // const originalSettings = {
 //   minBookingLength: 3,

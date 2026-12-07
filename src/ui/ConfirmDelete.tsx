@@ -1,4 +1,4 @@
-import { Button } from "grid-ui";
+import { Button } from "@cassini-ui/react";
 
 type ConfirmDeleteProps = {
   resourceName: string;

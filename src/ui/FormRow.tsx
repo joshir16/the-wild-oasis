@@ -1,4 +1,4 @@
-import { Label } from "grid-ui";
+import { Label } from "@cassini-ui/react";
 import { isValidElement } from "react";
 
 type FormRowProps = {

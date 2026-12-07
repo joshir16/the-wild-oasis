@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, DropdownMenu, Modal, Table } from "grid-ui";
+import { Button, DropdownMenu, Modal, Table } from "@cassini-ui/react";
 import {
   HiEllipsisVertical,
   HiPencil,

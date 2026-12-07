@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "grid-ui/style.css";
+import "@cassini-ui/react/style.css";
 import "./index.css";
 import App from "./App.tsx";
 

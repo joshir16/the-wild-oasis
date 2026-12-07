@@ -1,4 +1,4 @@
-import { Spinner, Table } from "grid-ui";
+import { Spinner, Table } from "@cassini-ui/react";
 import { useCabins } from "./useCabins";
 import CabinRow from "./CabinRow";
 import { useSearchParams } from "react-router";
