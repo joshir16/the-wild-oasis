@@ -40,7 +40,11 @@ export default function CabinTable() {
 
   if (isPending)
     return (
-      <Spinner className="mx-auto my-12 block" aria-label={"Loading Cabins"} />
+      <Spinner
+        size={"xl"}
+        className="mx-auto my-12 block"
+        aria-label={"Loading Cabins"}
+      />
     );
 
   if (!cabins.length) return <Empty resourceName="bookings" />;

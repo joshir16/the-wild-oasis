@@ -4,6 +4,7 @@ import { getToday } from "../utils/helpers";
 
 // ************************************************************************************************
 // ************************************************************************************************
+export const PAGE_SIZE = 10;
 
 export type BookingFilter = {
   field: string;
@@ -15,13 +16,19 @@ export type BookingSort = {
   direction: "asc" | "desc";
 } | null;
 
+export type GetBookingsResult = {
+  bookings: Booking[];
+  count: number;
+};
+
 export async function getBookings(
   filter: BookingFilter,
   sortBy: BookingSort,
-): Promise<Booking[]> {
+  page: number,
+): Promise<GetBookingsResult> {
   let query = supabase
     .from("bookings")
-    .select("*, cabins(name), guests(fullName, email)");
+    .select("*, cabins(name), guests(fullName, email)", { count: "exact" });
 
   // 1. Filter
   if (filter) {
@@ -35,16 +42,24 @@ export async function getBookings(
     });
   }
 
-  const { data, error } = await query;
+  // 3. Paginate (0-based, inclusive bounds)
+  const safePage = Math.max(1, page);
+  const from = (safePage - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+  query = query.range(from, to);
+
+  const { data, error, count } = await query;
 
   if (error) {
     console.error(error);
     throw new Error("Bookings could not be loaded");
   }
 
-  return (data ?? []) as Booking[];
+  return {
+    bookings: (data ?? []) as Booking[],
+    count: count ?? 0,
+  };
 }
-
 // ************************************************************************************************
 // ************************************************************************************************
 

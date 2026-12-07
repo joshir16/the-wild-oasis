@@ -1,20 +1,42 @@
-import { Spinner, Table } from "grid-ui";
+import { Pagination, Spinner, Table } from "grid-ui";
 import { useBookings } from "./useBookings";
 import BookingRow from "./BookingRow";
 import Empty from "../../ui/Empty";
+import { useSearchParams } from "react-router";
+import { PAGE_SIZE } from "../../services/apiBookings";
 
 function BookingTable() {
-  const { isPending, bookings } = useBookings();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { isPending, bookings, count } = useBookings();
+
+  const rawPage = Number(searchParams.get("page"));
+  const pageCount = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
+  const currentPage =
+    !Number.isInteger(rawPage) || rawPage < 1
+      ? 1
+      : Math.min(rawPage, pageCount);
+
+  function handlePageChange(nextPage: number) {
+    const clampedPage = Math.max(1, Math.min(nextPage, pageCount));
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (clampedPage === 1) {
+      nextParams.delete("page"); // optional: keeps URL clean on page 1
+    } else {
+      nextParams.set("page", String(clampedPage));
+    }
+
+    setSearchParams(nextParams);
+  }
 
   if (isPending)
     return (
       <Spinner
+        size={"xl"}
         className="mx-auto my-12 block"
         aria-label={"Loading Bookings"}
       />
     );
-
-  console.log(bookings);
 
   if (!bookings.length) return <Empty resourceName="bookings" />;
 
@@ -65,6 +87,29 @@ function BookingTable() {
           ))
         )}
       </Table.Body>
+
+      <Table.Footer>
+        <Table.Row>
+          <Table.Cell colSpan={7} className="py-1">
+            <Pagination
+              totalItems={count ?? bookings.length}
+              pageSize={PAGE_SIZE}
+              page={currentPage}
+              onPageChange={handlePageChange}
+              hideOnSinglePage={true}
+              size="sm"
+            >
+              <Pagination.Content justify="between">
+                <Pagination.Info />
+                <Pagination.Controls>
+                  <Pagination.Previous>Previous</Pagination.Previous>
+                  <Pagination.Next>Next</Pagination.Next>
+                </Pagination.Controls>
+              </Pagination.Content>
+            </Pagination>
+          </Table.Cell>
+        </Table.Row>
+      </Table.Footer>
     </Table>
   );
 }

@@ -21,6 +21,7 @@ function SelectContainer({
 
   function handleChange(value: string) {
     searchParams.set(sortField, value);
+    searchParams.set("page", "1");
     setSearchParams(searchParams);
   }
 

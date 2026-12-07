@@ -25,10 +25,8 @@ export default function BookingRow({ booking }: BookingRowProps) {
     guests,
   } = booking;
 
-  // const { deleteBooking, isDeleting } = useDeleteBooking();
-
   return (
-    <Table.Row>
+    <Table.Row className="text-xs">
       <Table.Cell className="font-semibold">#{bookingId}</Table.Cell>
       <Table.Cell className="font-semibold">{cabins?.name}</Table.Cell>
 
@@ -64,6 +62,7 @@ export default function BookingRow({ booking }: BookingRowProps) {
                 : "warning"
           }
           size="sm"
+          className="text-[10px]"
         >
           {status.replace("-", " ").toUpperCase()}
         </Badge>
