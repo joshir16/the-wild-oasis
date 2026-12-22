@@ -1,10 +1,10 @@
 import type { Booking } from "../types/types";
 import supabase from "./supabase";
 import { getToday } from "../utils/helpers";
+import { PAGE_SIZE } from "../utils/constant";
 
 // ************************************************************************************************
 // ************************************************************************************************
-export const PAGE_SIZE = 10;
 
 export type BookingFilter = {
   field: string;

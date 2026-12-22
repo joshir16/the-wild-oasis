@@ -1,7 +1,8 @@
 import { Button } from "@cassini-ui/react";
+import { useMoveBack } from "../hooks/useMoveBack";
 
 function PageNotFound() {
-  // const moveBack = useMoveBack();
+  const moveBack = useMoveBack();
 
   return (
     <div className="h-screen bg-(--color-grey-50) flex items-center justify-center p-12">
@@ -10,7 +11,9 @@ function PageNotFound() {
           The page you are looking for could not be found 😢
         </h1>
 
-        <Button size="lg">&larr; Go back</Button>
+        <Button size="lg" onClick={moveBack}>
+          &larr; Go back
+        </Button>
       </div>
     </div>
   );

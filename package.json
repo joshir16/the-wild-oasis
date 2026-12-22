@@ -10,13 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@cassini-ui/react": "^1.0.1",
+    "@cassini-ui/react": "^1.1.0",
     "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-query-devtools": "^5.108.4",
+    "cassini-ui": "file:../cassini-ui",
     "date-fns": "^4.4.0",
-    "grid-ui": "file:../grid-ui",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",

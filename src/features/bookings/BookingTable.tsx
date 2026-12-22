@@ -3,7 +3,7 @@ import { useBookings } from "./useBookings";
 import BookingRow from "./BookingRow";
 import Empty from "../../ui/Empty";
 import { useSearchParams } from "react-router";
-import { PAGE_SIZE } from "../../services/apiBookings";
+import { PAGE_SIZE } from "../../utils/constant";
 
 function BookingTable() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -90,7 +90,7 @@ function BookingTable() {
 
       <Table.Footer>
         <Table.Row>
-          <Table.Cell colSpan={7} className="py-1">
+          <Table.Cell colSpan={7} className="py-0">
             <Pagination
               totalItems={count ?? bookings.length}
               pageSize={PAGE_SIZE}
@@ -99,7 +99,7 @@ function BookingTable() {
               hideOnSinglePage={true}
               size="sm"
             >
-              <Pagination.Content justify="between">
+              <Pagination.Content justify="between" className="py-1">
                 <Pagination.Info />
                 <Pagination.Controls>
                   <Pagination.Previous>Previous</Pagination.Previous>

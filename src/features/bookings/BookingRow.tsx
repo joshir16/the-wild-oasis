@@ -7,12 +7,14 @@ import type { Booking } from "../../types/types";
 import { formatCurrency, formatDistanceFromNow } from "../../utils/helpers";
 import { format, isToday } from "date-fns";
 import useDeleteBooking from "./useDeleteBooking";
+import { useNavigate } from "react-router";
 
 type BookingRowProps = {
   booking: Booking;
 };
 
 export default function BookingRow({ booking }: BookingRowProps) {
+  const navigate = useNavigate();
   const { isDeleting, deleteBooking } = useDeleteBooking();
   const {
     id: bookingId,
@@ -87,7 +89,9 @@ export default function BookingRow({ booking }: BookingRowProps) {
             <DropdownMenu.Content size="sm" align="end">
               <DropdownMenu.Label>Booking #{bookingId}</DropdownMenu.Label>
 
-              <DropdownMenu.Item>
+              <DropdownMenu.Item
+                onClick={() => navigate(`/bookings/${bookingId}`)}
+              >
                 <TbFileDescription />
                 <span>See Details</span>
               </DropdownMenu.Item>
