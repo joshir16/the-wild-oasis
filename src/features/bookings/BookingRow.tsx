@@ -96,7 +96,10 @@ export default function BookingRow({ booking }: BookingRowProps) {
                 <span>See Details</span>
               </DropdownMenu.Item>
 
-              <DropdownMenu.Item>
+              <DropdownMenu.Item
+                disabled={status !== "unconfirmed"}
+                onClick={() => navigate(`/checkin/${bookingId}`)}
+              >
                 <LuMapPinCheckInside />
                 <span>Check In</span>
               </DropdownMenu.Item>

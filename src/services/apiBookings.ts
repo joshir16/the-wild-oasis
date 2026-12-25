@@ -132,7 +132,10 @@ export async function getStaysTodayActivity() {
   return data;
 }
 
-export async function updateBooking(id: string, obj: Booking) {
+export async function updateBooking(
+  id: number,
+  obj: Partial<Booking>,
+): Promise<Booking> {
   const { data, error } = await supabase
     .from("bookings")
     .update(obj)
@@ -144,7 +147,8 @@ export async function updateBooking(id: string, obj: Booking) {
     console.error(error);
     throw new Error("Booking could not be updated");
   }
-  return data;
+
+  return data as Booking;
 }
 
 export async function deleteBookingApi(id: number) {

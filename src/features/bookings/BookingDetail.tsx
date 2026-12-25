@@ -3,8 +3,10 @@ import BookingDataBox from "./BookingDataBox";
 import { useMoveBack } from "../../hooks/useMoveBack";
 import { Badge, Button, Spinner } from "cassini-ui";
 import { useBooking } from "./useBooking";
+import { useNavigate } from "react-router";
 
 function BookingDetail() {
+  const navigate = useNavigate();
   const { booking, isLoading } = useBooking();
 
   const moveBack = useMoveBack();
@@ -40,6 +42,14 @@ function BookingDetail() {
       <BookingDataBox booking={booking} />
 
       <div className="flex gap-4 justify-end">
+        <Button
+          variant={"primary"}
+          disabled={status === "checked-in"}
+          onClick={() => navigate(`/checkin/${booking.id}`)}
+        >
+          Check In
+        </Button>
+
         <Button variant={"secondary"} onClick={moveBack}>
           Back
         </Button>

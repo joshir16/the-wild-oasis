@@ -5,11 +5,11 @@ export function useSettings() {
   const {
     isPending: isLoading,
     error,
-    data,
+    data: settings,
   } = useQuery({
     queryKey: ["settings"],
     queryFn: getSettings,
   });
 
-  return { isLoading, error, data };
+  return { isLoading, error, settings };
 }
