@@ -106,6 +106,7 @@ function CheckinBooking() {
         <Button onClick={handleCheckin} disabled={!confirmPaid || isCheckingIn}>
           Check in booking #{bookingId}
         </Button>
+
         <Button variant="secondary" onClick={moveBack}>
           Back
         </Button>

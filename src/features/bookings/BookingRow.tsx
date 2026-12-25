@@ -1,13 +1,19 @@
-import { Badge, Button, DropdownMenu, Modal, Table } from "@cassini-ui/react";
-import { HiEllipsisVertical, HiTrash } from "react-icons/hi2";
-import { TbFileDescription } from "react-icons/tb";
-import { LuMapPinCheckInside } from "react-icons/lu";
-import ConfirmDelete from "../../ui/ConfirmDelete";
-import type { Booking } from "../../types/types";
-import { formatCurrency, formatDistanceFromNow } from "../../utils/helpers";
-import { format, isToday } from "date-fns";
 import useDeleteBooking from "./useDeleteBooking";
 import { useNavigate } from "react-router";
+
+import { Badge, Button, DropdownMenu, Modal, Table } from "@cassini-ui/react";
+
+import { HiEllipsisVertical, HiTrash } from "react-icons/hi2";
+import { TbFileDescription } from "react-icons/tb";
+import { IoEnterOutline, IoExitOutline } from "react-icons/io5";
+
+import ConfirmDelete from "../../ui/ConfirmDelete";
+
+import { formatCurrency, formatDistanceFromNow } from "../../utils/helpers";
+import { format, isToday } from "date-fns";
+
+import type { Booking } from "../../types/types";
+import { useCheckout } from "../check-in-out/useCheckout";
 
 type BookingRowProps = {
   booking: Booking;
@@ -26,6 +32,8 @@ export default function BookingRow({ booking }: BookingRowProps) {
     cabins,
     guests,
   } = booking;
+
+  const { checkout, isCheckingOut } = useCheckout();
 
   return (
     <Table.Row className="text-xs">
@@ -96,14 +104,24 @@ export default function BookingRow({ booking }: BookingRowProps) {
                 <span>See Details</span>
               </DropdownMenu.Item>
 
-              <DropdownMenu.Item
-                disabled={status !== "unconfirmed"}
-                onClick={() => navigate(`/checkin/${bookingId}`)}
-              >
-                <LuMapPinCheckInside />
-                <span>Check In</span>
-              </DropdownMenu.Item>
+              {status === "unconfirmed" && (
+                <DropdownMenu.Item
+                  onClick={() => navigate(`/checkin/${bookingId}`)}
+                >
+                  <IoEnterOutline />
+                  <span>Check In</span>
+                </DropdownMenu.Item>
+              )}
 
+              {status === "checked-in" && (
+                <DropdownMenu.Item
+                  onClick={() => checkout(bookingId)}
+                  disabled={isCheckingOut}
+                >
+                  <IoExitOutline />
+                  <span>Check Out</span>
+                </DropdownMenu.Item>
+              )}
               <DropdownMenu.Separator />
 
               <Modal.Trigger asChild>

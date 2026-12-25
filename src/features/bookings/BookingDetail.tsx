@@ -1,13 +1,19 @@
 import BookingDataBox from "./BookingDataBox";
 
 import { useMoveBack } from "../../hooks/useMoveBack";
-import { Badge, Button, Spinner } from "cassini-ui";
+import { Badge, Button, Modal, Spinner } from "cassini-ui";
 import { useBooking } from "./useBooking";
 import { useNavigate } from "react-router";
+import { useCheckout } from "../check-in-out/useCheckout";
+import ConfirmDelete from "../../ui/ConfirmDelete";
+import useDeleteBooking from "./useDeleteBooking";
+import { HiTrash } from "react-icons/hi2";
 
 function BookingDetail() {
   const navigate = useNavigate();
   const { booking, isLoading } = useBooking();
+  const { checkout, isCheckingOut } = useCheckout();
+  const { isDeleting, deleteBooking } = useDeleteBooking();
 
   const moveBack = useMoveBack();
 
@@ -42,13 +48,65 @@ function BookingDetail() {
       <BookingDataBox booking={booking} />
 
       <div className="flex gap-4 justify-end">
-        <Button
-          variant={"primary"}
-          disabled={status === "checked-in"}
-          onClick={() => navigate(`/checkin/${booking.id}`)}
-        >
-          Check In
-        </Button>
+        <Modal>
+          <Modal.Trigger asChild>
+            <Button variant={"danger"}>
+              <HiTrash />
+              <span>Delete</span>
+            </Button>
+          </Modal.Trigger>
+
+          <Modal.Content variant="blur" size="lg">
+            <Modal.Header>
+              <Modal.Title>Delete Booking #{booking.id}?</Modal.Title>
+              <Modal.Close asChild>
+                <Button
+                  variant="secondary"
+                  size="icon-sm"
+                  aria-label="Close modal"
+                >
+                  &times;
+                </Button>
+              </Modal.Close>
+            </Modal.Header>
+
+            <Modal.Body>
+              <Modal.Consumer>
+                {({ close }) => (
+                  <ConfirmDelete
+                    resourceName={`booking #${booking.id}`}
+                    disabled={isDeleting}
+                    onCloseModal={close}
+                    onConfirm={() => {
+                      deleteBooking(booking.id, { onSuccess: close });
+                      navigate(`/`);
+                    }}
+                  />
+                )}
+              </Modal.Consumer>
+            </Modal.Body>
+          </Modal.Content>
+        </Modal>
+
+        {status === "unconfirmed" && (
+          <Button
+            variant={"primary"}
+            disabled={status !== "unconfirmed"}
+            onClick={() => navigate(`/checkin/${booking.id}`)}
+          >
+            Check In
+          </Button>
+        )}
+
+        {status === "checked-in" && (
+          <Button
+            variant={"primary"}
+            onClick={() => checkout(booking.id)}
+            disabled={status !== "checked-in" || isCheckingOut}
+          >
+            Check Out
+          </Button>
+        )}
 
         <Button variant={"secondary"} onClick={moveBack}>
           Back
