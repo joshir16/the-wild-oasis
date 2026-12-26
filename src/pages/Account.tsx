@@ -1,3 +1,6 @@
+import UpdatePasswordForm from "../features/authentication/UpdatePasswordForm";
+import UpdateUserDataForm from "../features/authentication/UpdateUserDataForm";
+
 function Account() {
   return (
     <>
@@ -7,12 +10,12 @@ function Account() {
 
       <div>
         <h3 className="text-xl font-medium leading-snug">Update user data</h3>
-        <p>Update user data form</p>
+        <UpdateUserDataForm />
       </div>
 
       <div>
         <h3 className="text-xl font-medium leading-snug">Update password</h3>
-        <p>Update user password form</p>
+        <UpdatePasswordForm />
       </div>
     </>
   );

@@ -1,56 +1,87 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
+import { Button, Input } from "@cassini-ui/react";
 
-import Button from "../../ui/Button";
-import FileInput from "../../ui/FileInput";
-import Form from "../../ui/Form";
 import FormRow from "../../ui/FormRow";
-import Input from "../../ui/Input";
-
 import { useUser } from "./useUser";
+import { useUpdateUser } from "./useUpdateUser";
 
 function UpdateUserDataForm() {
-  // We don't need the loading state, and can immediately use the user data, because we know that it has already been loaded at this point
-  const {
-    user: {
-      email,
-      user_metadata: { fullName: currentFullName },
-    },
-  } = useUser();
+  const { user } = useUser();
+
+  const email = user?.email ?? "";
+  const currentFullName =
+    (user?.user_metadata?.fullName as string | undefined) ?? "";
 
   const [fullName, setFullName] = useState(currentFullName);
-  const [avatar, setAvatar] = useState(null);
+  const [avatar, setAvatar] = useState<File | null>(null);
 
-  function handleSubmit(e) {
+  const { updateUser, isPending } = useUpdateUser();
+
+  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!fullName.trim()) return;
+
+    updateUser(
+      { fullName, avatar },
+      {
+        onSuccess: () => {
+          setAvatar(null);
+          e.currentTarget.reset();
+        },
+      },
+    );
+    console.log({ fullName, avatar });
+  }
+
+  function handleCancel() {
+    setFullName(currentFullName);
+    setAvatar(null);
   }
 
   return (
-    <Form onSubmit={handleSubmit}>
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-(--border-radius-md) border border-(--color-grey-100) bg-(--color-grey-0) px-10 py-6 text-sm"
+    >
       <FormRow label="Email address">
-        <Input value={email} disabled />
+        <Input id="email" type="email" value={email} disabled />
       </FormRow>
+
       <FormRow label="Full name">
         <Input
+          id="fullName"
           type="text"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          id="fullName"
+          disabled={isPending}
         />
       </FormRow>
+
       <FormRow label="Avatar image">
-        <FileInput
+        <input
           id="avatar"
+          type="file"
           accept="image/*"
-          onChange={(e) => setAvatar(e.target.files[0])}
+          disabled={isPending}
+          onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
+          className="text-sm rounded-(--border-radius-sm) file:mr-3 file:cursor-pointer file:rounded-(--border-radius-sm) file:border-0 file:bg-(--color-brand-600) file:px-3 file:py-2 file:font-medium file:text-(--color-brand-50) file:transition-colors hover:file:bg-(--color-brand-700) disabled:cursor-not-allowed disabled:opacity-50"
         />
       </FormRow>
+
       <FormRow>
-        <Button type="reset" variation="secondary">
+        <Button
+          type="reset"
+          variant="secondary"
+          disabled={isPending}
+          onClick={handleCancel}
+        >
           Cancel
         </Button>
-        <Button>Update account</Button>
+        <Button type="submit" disabled={isPending}>
+          Update account
+        </Button>
       </FormRow>
-    </Form>
+    </form>
   );
 }
 

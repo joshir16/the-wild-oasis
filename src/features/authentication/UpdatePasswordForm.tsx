@@ -1,32 +1,44 @@
 import { useForm } from "react-hook-form";
-import Button from "../../ui/Button";
-import Form from "../../ui/Form";
-import FormRow from "../../ui/FormRow";
-import Input from "../../ui/Input";
+import { Button, Input } from "@cassini-ui/react";
 
+import FormRow from "../../ui/FormRow";
 import { useUpdateUser } from "./useUpdateUser";
 
+type UpdatePasswordFormValues = {
+  password: string;
+  passwordConfirm: string;
+};
+
 function UpdatePasswordForm() {
-  const { register, handleSubmit, formState, getValues, reset } = useForm();
-  const { errors } = formState;
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    getValues,
+    reset,
+  } = useForm<UpdatePasswordFormValues>();
 
-  const { updateUser, isUpdating } = useUpdateUser();
+  const { updateUser, isPending } = useUpdateUser();
 
-  function onSubmit({ password }) {
-    updateUser({ password }, { onSuccess: reset });
+  function onSubmit({ password }: UpdatePasswordFormValues) {
+    updateUser({ password }, { onSuccess: () => reset() });
   }
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="rounded-(--border-radius-md) border border-(--color-grey-100) bg-(--color-grey-0) px-10 py-6 text-sm"
+    >
       <FormRow
         label="Password (min 8 characters)"
-        error={errors?.password?.message}
+        error={errors.password?.message}
       >
         <Input
           type="password"
           id="password"
-          autoComplete="current-password"
-          disabled={isUpdating}
+          autoComplete="new-password"
+          disabled={isPending}
           {...register("password", {
             required: "This field is required",
             minLength: {
@@ -37,15 +49,12 @@ function UpdatePasswordForm() {
         />
       </FormRow>
 
-      <FormRow
-        label="Confirm password"
-        error={errors?.passwordConfirm?.message}
-      >
+      <FormRow label="Confirm password" error={errors.passwordConfirm?.message}>
         <Input
           type="password"
-          autoComplete="new-password"
           id="passwordConfirm"
-          disabled={isUpdating}
+          autoComplete="new-password"
+          disabled={isPending}
           {...register("passwordConfirm", {
             required: "This field is required",
             validate: (value) =>
@@ -53,13 +62,21 @@ function UpdatePasswordForm() {
           })}
         />
       </FormRow>
+
       <FormRow>
-        <Button onClick={reset} type="reset" variation="secondary">
+        <Button
+          type="reset"
+          variant="secondary"
+          disabled={isPending}
+          onClick={() => reset()}
+        >
           Cancel
         </Button>
-        <Button disabled={isUpdating}>Update password</Button>
+        <Button type="submit" disabled={isPending}>
+          Update password
+        </Button>
       </FormRow>
-    </Form>
+    </form>
   );
 }
 

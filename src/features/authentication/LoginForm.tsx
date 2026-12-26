@@ -5,7 +5,7 @@ import { Button, Input, Label, Spinner } from "@cassini-ui/react";
 
 function LoginForm() {
   const [email, setEmail] = useState("rishabh@example.com");
-  const [password, setPassword] = useState("123456");
+  const [password, setPassword] = useState("12345678");
   const { login, isPending } = useLogin();
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
