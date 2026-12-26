@@ -31,7 +31,7 @@ function BookingDetail() {
               status === "checked-in"
                 ? "success"
                 : status === "checked-out"
-                  ? "primary"
+                  ? "neutral"
                   : "warning"
             }
             size="sm"

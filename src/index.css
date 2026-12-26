@@ -66,19 +66,19 @@
   --cassini-radius: var(--border-radius-sm);
 }
 
-.dark {
-  /* === Wild Oasis Dark Palette === */
-  --color-grey-0: #18212f;
-  --color-grey-50: #111827;
-  --color-grey-100: #1f2937;
-  --color-grey-200: #374151;
-  --color-grey-300: #4b5563;
-  --color-grey-400: #6b7280;
-  --color-grey-500: #9ca3af;
-  --color-grey-600: #d1d5db;
-  --color-grey-700: #e5e7eb;
-  --color-grey-800: #f3f4f6;
-  --color-grey-900: #f9fafb;
+.dark-mode {
+  /* === Wild Oasis Dark Palette (Pure Neutral — No Color Cast) === */
+  --color-grey-0: #1a1a1a; /* Cards, header, sidebar (--cassini-surface) */
+  --color-grey-50: #121212; /* Page background (--cassini-bg) */
+  --color-grey-100: #262626; /* Subtle borders, hover states, table headers */
+  --color-grey-200: #383838; /* Stronger borders (--cassini-border) */
+  --color-grey-300: #525252;
+  --color-grey-400: #737373;
+  --color-grey-500: #a3a3a3;
+  --color-grey-600: #d4d4d4;
+  --color-grey-700: #e5e5e5; /* Primary text (--cassini-fg) */
+  --color-grey-800: #f5f5f5;
+  --color-grey-900: #fafafa;
 
   --color-blue-100: #075985;
   --color-blue-700: #e0f2fe;
@@ -86,15 +86,15 @@
   --color-green-700: #dcfce7;
   --color-yellow-100: #854d0e;
   --color-yellow-700: #fef9c3;
-  --color-silver-100: #374151;
-  --color-silver-700: #f3f4f6;
+  --color-silver-100: #383838;
+  --color-silver-700: #f5f5f5;
   --color-indigo-100: #3730a3;
   --color-indigo-700: #e0e7ff;
 
-  --backdrop-color: rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0px 0.6rem 2.4rem rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 2.4rem 3.2rem rgba(0, 0, 0, 0.4);
+  --backdrop-color: rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0px 0.6rem 2.4rem rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 2.4rem 3.2rem rgba(0, 0, 0, 0.5);
 
   --image-grayscale: 10%;
   --image-opacity: 90%;

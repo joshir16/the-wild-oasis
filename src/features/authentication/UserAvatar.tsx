@@ -16,7 +16,7 @@ function UserAvatar() {
     <div className="flex items-center gap-2 text-sm font-medium text-(--color-grey-600)">
       <Button
         variant={"ghost"}
-        className="text-(--cassini-primary)"
+        className=""
         onClick={() => navigate("/account")}
       >
         {/* <HiOutlineUser /> */}
@@ -24,7 +24,7 @@ function UserAvatar() {
         <img
           src={avatar || "default-user.jpg"}
           alt={fullName ? `Avatar of ${fullName}` : "User avatar"}
-          className="block size-7 aspect-square rounded-full object-cover object-center outline-2"
+          className="block size-6 aspect-square rounded-full object-cover object-center"
         />
         <span>{fullName}</span>
       </Button>
