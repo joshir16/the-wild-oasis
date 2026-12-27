@@ -82,7 +82,7 @@ export async function getBooking(id: string) {
 export async function getBookingsAfterDate(date: string) {
   const { data, error } = await supabase
     .from("bookings")
-    .select("created_at, totalPrice, extrasPrice")
+    .select("created_at, totalPrice, extraPrice")
     .gte("created_at", date)
     .lte("created_at", getToday({ end: true }));
 

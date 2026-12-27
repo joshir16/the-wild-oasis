@@ -1,9 +1,22 @@
 import { Button } from "cassini-ui";
+import { useCheckout } from "./useCheckout";
 
-function CheckoutButton({ bookingId }: { bookingId: string }) {
+type CheckoutButtonProps = {
+  bookingId: number;
+};
+
+function CheckoutButton({ bookingId }: CheckoutButtonProps) {
+  const { checkout, isCheckingOut } = useCheckout();
+
   return (
-    <Button variant="primary" size={"sm"}>
-      Check out booking #{bookingId}
+    <Button
+      type="button"
+      variant="primary"
+      size="sm"
+      disabled={isCheckingOut}
+      onClick={() => checkout(bookingId)}
+    >
+      Check out
     </Button>
   );
 }

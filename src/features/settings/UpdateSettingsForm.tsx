@@ -7,7 +7,7 @@ import type { SettingsFormValues } from "../../types/types";
 import { useUpdateSetting } from "./useUpdateSetting";
 
 function UpdateSettingsForm() {
-  const { isLoading, data } = useSettings();
+  const { isLoading, settings } = useSettings();
   const { isUpdating, updateSetting } = useUpdateSetting();
 
   if (isLoading)
@@ -24,7 +24,7 @@ function UpdateSettingsForm() {
     maxBookingLength,
     maxGuestPerBooking,
     breakfastPrice,
-  }: Partial<SettingsFormValues> = data ?? {};
+  }: Partial<SettingsFormValues> = settings ?? {};
 
   function handleUpdate(e: FocusEvent<HTMLInputElement>) {
     const { value, id, defaultValue } = e.target;

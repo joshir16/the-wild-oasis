@@ -35,8 +35,6 @@ export default function AppSidebar() {
           ))}
         </Sidebar.SidebarList>
       </Sidebar.SidebarNav>
-
-      <Uploader />
     </Sidebar>
   );
 }
