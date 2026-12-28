@@ -1,5 +1,5 @@
+import { Button } from "@cassini-ui/react";
 import type { FallbackProps } from "react-error-boundary";
-import { Button } from "cassini-ui";
 
 export default function ErrorFallback({
   error,

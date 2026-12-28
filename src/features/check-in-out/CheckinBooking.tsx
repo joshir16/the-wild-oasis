@@ -1,9 +1,8 @@
 import BookingDataBox from "../bookings/BookingDataBox";
 
 import { useMoveBack } from "../../hooks/useMoveBack";
-import { Button, Label, Spinner } from "cassini-ui";
 import { useBooking } from "../bookings/useBooking";
-import { Checkbox } from "@cassini-ui/react";
+import { Button, Checkbox, Label, Spinner } from "@cassini-ui/react";
 import { formatCurrency } from "../../utils/helpers";
 import { useState } from "react";
 import { useCheckin } from "./useCheckin";

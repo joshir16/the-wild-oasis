@@ -1,4 +1,4 @@
-import { Button } from "cassini-ui";
+import { Button } from "@cassini-ui/react";
 import { useCheckout } from "./useCheckout";
 
 type CheckoutButtonProps = {

@@ -1,7 +1,6 @@
 import BookingDataBox from "./BookingDataBox";
 
 import { useMoveBack } from "../../hooks/useMoveBack";
-import { Badge, Button, Modal, Spinner } from "cassini-ui";
 import { useBooking } from "./useBooking";
 import { useNavigate } from "react-router";
 import { useCheckout } from "../check-in-out/useCheckout";
@@ -9,6 +8,7 @@ import ConfirmDelete from "../../ui/ConfirmDelete";
 import useDeleteBooking from "./useDeleteBooking";
 import { HiTrash } from "react-icons/hi2";
 import Empty from "../../ui/Empty";
+import { Badge, Button, Modal, Spinner } from "@cassini-ui/react";
 
 function BookingDetail() {
   const navigate = useNavigate();

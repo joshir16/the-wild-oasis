@@ -1,4 +1,4 @@
-import { Button } from "cassini-ui";
+import { Button } from "@cassini-ui/react";
 import { useUser } from "./useUser";
 import { useNavigate } from "react-router";
 
