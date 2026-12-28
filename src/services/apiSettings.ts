@@ -1,4 +1,5 @@
 import type { Settings, UpdateSettingPayload } from "../types/types";
+import { assertNotDemoUser } from "../utils/demoGuard";
 import supabase from "./supabase";
 
 export async function getSettings(): Promise<Settings> {
@@ -13,6 +14,7 @@ export async function getSettings(): Promise<Settings> {
 
 // We expect a newSetting object that looks like {setting: newValue}
 export async function updateSetting(newSetting: UpdateSettingPayload) {
+  await assertNotDemoUser();
   const { data, error } = await supabase
     .from("settings")
     .update(newSetting)

@@ -2,6 +2,7 @@ import type { Booking } from "../types/types";
 import supabase from "./supabase";
 import { getToday } from "../utils/helpers";
 import { PAGE_SIZE } from "../utils/constant";
+import { assertNotDemoUser } from "../utils/demoGuard";
 
 // ************************************************************************************************
 // ************************************************************************************************
@@ -136,6 +137,7 @@ export async function updateBooking(
   id: number,
   obj: Partial<Booking>,
 ): Promise<Booking> {
+  await assertNotDemoUser();
   const { data, error } = await supabase
     .from("bookings")
     .update(obj)
@@ -152,6 +154,7 @@ export async function updateBooking(
 }
 
 export async function deleteBookingApi(id: number) {
+  await assertNotDemoUser();
   // REMEMBER RLS POLICIES
   const { data, error } = await supabase.from("bookings").delete().eq("id", id);
 

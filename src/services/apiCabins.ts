@@ -1,5 +1,6 @@
 import supabase, { supabaseUrl } from "./supabase";
 import type { Cabin, NewCabin } from "../types/types";
+import { assertNotDemoUser } from "../utils/demoGuard";
 
 // ************************************************************************************************
 // ************************************************************************************************
@@ -19,6 +20,7 @@ export async function getCabins(): Promise<Cabin[]> {
 // ************************************************************************************************
 
 export async function createEditCabin(newCabin: NewCabin, id?: number) {
+  await assertNotDemoUser();
   const imageName =
     newCabin.image instanceof File
       ? `${Math.random()}-${newCabin.image.name}`.replaceAll("/", "")
@@ -62,6 +64,7 @@ export async function createEditCabin(newCabin: NewCabin, id?: number) {
 // ************************************************************************************************
 
 export async function deleteCabin(id: number) {
+  await assertNotDemoUser();
   const { data, error } = await supabase.from("cabins").delete().eq("id", id);
 
   if (error) {

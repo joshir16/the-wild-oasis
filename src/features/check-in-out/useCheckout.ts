@@ -16,9 +16,7 @@ export function useCheckout() {
       queryClient.invalidateQueries({ type: "active" });
     },
 
-    onError: () => {
-      toast.error("There was an error while checking out");
-    },
+    onError: (err) => toast.error(err.message),
   });
 
   return { checkout, isCheckingOut };

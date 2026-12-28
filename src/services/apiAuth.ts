@@ -1,3 +1,4 @@
+import { assertNotDemoUser } from "../utils/demoGuard";
 import supabase from "./supabase";
 import type { UserAttributes } from "@supabase/supabase-js";
 
@@ -13,6 +14,7 @@ export type SignupProps = {
 };
 
 export async function signup({ fullName, email, password }: SignupProps) {
+  await assertNotDemoUser();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -77,6 +79,7 @@ export async function updateCurrentUser({
   fullName,
   avatar,
 }: UpdateCurrentUserProps) {
+  await assertNotDemoUser();
   // 1. Update password or fullName
   const updateData: UserAttributes = {};
   if (password) updateData.password = password;

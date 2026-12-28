@@ -15,7 +15,7 @@ export function useSignup() {
 
     onError: (err) => {
       console.log(err);
-      toast.error("");
+      toast.error("Issue: " + err.message);
     },
   });
 
