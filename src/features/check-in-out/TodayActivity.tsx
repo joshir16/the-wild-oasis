@@ -24,7 +24,7 @@ export default function TodayActivity() {
           </p>
         )
       ) : (
-        <Spinner />
+        <Spinner className="mx-auto my-12 block" />
       )}
     </div>
   );

@@ -8,6 +8,7 @@ import { useCheckout } from "../check-in-out/useCheckout";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import useDeleteBooking from "./useDeleteBooking";
 import { HiTrash } from "react-icons/hi2";
+import Empty from "../../ui/Empty";
 
 function BookingDetail() {
   const navigate = useNavigate();
@@ -17,9 +18,10 @@ function BookingDetail() {
 
   const moveBack = useMoveBack();
 
-  const status = booking?.status || "";
-
   if (isLoading) return <Spinner />;
+  if (!booking) return <Empty resourceName={"booking"} />;
+
+  const status = booking?.status || "";
 
   return (
     <>
